@@ -1,0 +1,72 @@
+<div class="main-container">
+  <div class="content-card">
+    <header class="page-header">
+      <h2>📚 Book Management System</h2>
+    </header>
+
+    <div class="input-section">
+      <input #t type="text" placeholder="Enter Book Title">
+      <input #a type="text" placeholder="Enter Author Name">
+      <button class="btn btn-add" (click)="addBook(t.value, a.value); t.value=''; a.value=''">+ Add New Book</button>
+    </div>
+
+    <div class="table-wrapper">
+      <table class="styled-table">
+        <thead>
+          <tr>
+            <th>Book Title</th>
+            <th>Author Name</th>
+            <th class="text-center">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let b of books">
+            <td class="book-title">{{b.title}}</td>
+            <td class="book-author">{{b.author}}</td>
+            <td class="text-center">
+              <div class="action-buttons">
+                <button class="btn btn-view" (click)="openViewModal(b)">View</button>
+                <button class="btn btn-edit" (click)="openEditModal(b)">Edit</button>
+                <button class="btn btn-delete" (click)="deleteBook(b.id)">Delete</button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div *ngIf="showViewModal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header"><h3>📖 Book Information</h3></div>
+      <div class="modal-body">
+        <table class="mini-details-table">
+          <tr><th>Book ID</th><td>#{{selectedBook?.id}}</td></tr>
+          <tr><th>Title</th><td>{{selectedBook?.title}}</td></tr>
+          <tr><th>Author</th><td>{{selectedBook?.author}}</td></tr>
+        </table>
+      </div>
+      <button class="btn btn-close-full" (click)="closeModals()">Close View</button>
+    </div>
+  </div>
+
+  <div *ngIf="showEditModal" class="modal-overlay">
+    <div class="modal-box" style="border-top-color: #f39c12;">
+      <div class="modal-header"><h3>✏️ Edit Book Details</h3></div>
+      <div class="modal-body">
+        <div class="form-control">
+          <label>Book Title</label>
+          <input [(ngModel)]="selectedBook.title" type="text">
+        </div>
+        <div class="form-control">
+          <label>Author Name</label>
+          <input [(ngModel)]="selectedBook.author" type="text">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-save" (click)="saveChanges()">Update Record</button>
+        <button class="btn btn-cancel" (click)="closeModals()">Discard</button>
+      </div>
+    </div>
+  </div>
+</div>
